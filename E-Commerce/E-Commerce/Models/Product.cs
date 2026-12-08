@@ -1,0 +1,20 @@
+namespace ECommerce.API.Models;
+
+public class Product
+{
+    public int ProductId { get; set; }
+
+    public string ProductName { get; set; } = string.Empty;
+
+    public string? Description { get; set; }
+
+    public decimal Price { get; set; }
+
+    // Foreign Key
+    public int CategoryId { get; set; }
+
+    public bool IsActive { get; set; } = true;
+
+    // Navigation property
+    public Category Category { get; set; } = null!;
+}
