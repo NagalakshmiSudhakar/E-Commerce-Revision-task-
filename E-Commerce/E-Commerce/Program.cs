@@ -3,6 +3,8 @@ using ECommerce.API.Data;
 using Microsoft.EntityFrameworkCore;
 using ECommerce.API.Repositories.Category;
 using ECommerce.API.Services.Category;
+using ECommerce.API.Repositories.Product;
+using ECommerce.API.Services.Product;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +17,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IProductService, ProductService>();
 
 // Configure CORS for Angular
 builder.Services.AddCors(options =>
