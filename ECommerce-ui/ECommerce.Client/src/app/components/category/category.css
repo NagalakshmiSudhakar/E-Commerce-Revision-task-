@@ -1,0 +1,180 @@
+
+.category-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: auto;
+  color: #222;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.page-header p {
+  color: #777;
+  margin-top: 6px;
+}
+
+button {
+  border: none;
+  padding: 9px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.add-btn,
+.save-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.form-card,
+.table-card {
+  background: white;
+  padding: 22px;
+  margin-bottom: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.form-card h3,
+.table-card h3 {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  margin-bottom: 7px;
+  font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+}
+
+.checkbox-group label {
+  margin: 0;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.cancel-btn {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background: #f8fafc;
+  font-weight: 600;
+}
+
+.active {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.inactive {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.active,
+.inactive {
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.success-message,
+.error-message {
+  padding: 12px;
+  border-radius: 5px;
+  margin-bottom: 16px;
+}
+
+.success-message {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.error-message {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.info-message {
+  color: #777;
+  text-align: center;
+  padding: 20px;
+}
+
+@media (max-width: 600px) {
+  .category-container {
+    padding: 14px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+}
