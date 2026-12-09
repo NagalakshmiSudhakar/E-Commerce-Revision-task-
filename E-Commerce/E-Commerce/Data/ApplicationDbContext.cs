@@ -15,6 +15,8 @@ public class ApplicationDbContext : DbContext
 
     public DbSet<Product> Products { get; set; }
 
+    public DbSet<User> Users { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -63,6 +65,34 @@ public class ApplicationDbContext : DbContext
                 table.HasCheckConstraint(
                     "CK_Products_Price",
                     "[Price] > 0"));
+        });
+
+        // User Configuration
+        modelBuilder.Entity<User>(entity =>
+        {
+            entity.HasKey(u => u.UserId);
+
+            entity.Property(u => u.Name)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(u => u.Email)
+                .IsRequired()
+                .HasMaxLength(256);
+
+            entity.HasIndex(u => u.Email)
+                .IsUnique();
+
+            entity.Property(u => u.PasswordHash)
+                .IsRequired()
+                .HasMaxLength(500);
+
+            entity.Property(u => u.Role)
+                .IsRequired()
+                .HasMaxLength(20);
+
+            entity.Property(u => u.IsActive)
+                .IsRequired();
         });
 
         // One-to-Many Relationship
