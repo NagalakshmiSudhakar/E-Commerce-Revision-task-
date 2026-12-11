@@ -1,0 +1,40 @@
+
+.header-section {
+  padding: 25px 40px;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.header-content {
+  max-width: 1250px;
+  margin: auto;
+}
+
+.welcome-label {
+  color: #8a557c;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.header-content h2 {
+  margin: 8px 0;
+  font-size: 25px;
+  color: #29202d;
+}
+
+.header-content p {
+  margin: 0;
+  color: #888;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .header-section {
+    padding: 20px;
+  }
+
+  .header-content h2 {
+    font-size: 21px;
+  }
+}

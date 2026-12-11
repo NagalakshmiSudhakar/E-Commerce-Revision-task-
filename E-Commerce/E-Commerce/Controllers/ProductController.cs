@@ -1,6 +1,8 @@
+
 using ECommerce.API.DTOs.Product;
 using ECommerce.API.Services.Product;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ECommerce.API.Controllers;
 
@@ -15,12 +17,14 @@ public class ProductController : ControllerBase
         _service = service;
     }
 
+    // Public: View all products
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
         return Ok(await _service.GetAllAsync());
     }
 
+    // Public: View product details
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {
@@ -32,6 +36,8 @@ public class ProductController : ControllerBase
         return Ok(product);
     }
 
+    // Admin only: Create product
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<IActionResult> Create(ProductCreateDto dto)
     {
@@ -54,6 +60,8 @@ public class ProductController : ControllerBase
         }
     }
 
+    // Admin only: Update product
+    [Authorize(Roles = "Admin")]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, ProductUpdateDto dto)
     {
@@ -76,6 +84,8 @@ public class ProductController : ControllerBase
         }
     }
 
+    // Admin only: Delete product
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

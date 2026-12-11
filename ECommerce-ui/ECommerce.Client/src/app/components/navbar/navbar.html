@@ -1,1 +1,21 @@
-<p>navbar works!</p>
+
+<nav class="navbar">
+  <h2>E-Commerce</h2>
+
+  <div class="nav-links">
+    <a routerLink="/home">Home</a>
+    <a routerLink="/categories">Categories</a>
+    <a routerLink="/products">Products</a>
+
+    @if (isLoggedIn) {
+      @if (isAdmin) {
+        <a routerLink="/admin/dashboard">Dashboard</a>
+      }
+
+      <button (click)="logout()">Logout</button>
+    } @else {
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    }
+  </div>
+</nav>

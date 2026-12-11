@@ -1,0 +1,72 @@
+
+<div class="register-container">
+  <h2>Create Account</h2>
+
+  <form (ngSubmit)="register()" #registerForm="ngForm">
+
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        [(ngModel)]="name"
+        placeholder="Enter your name"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Enter your email"
+        required
+        email
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Enter your password"
+        required
+        minlength="6"
+      />
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="registerForm.invalid"
+    >
+      Register
+    </button>
+
+  </form>
+
+  @if (successMessage) {
+    <div class="success-message">
+      <i class="bi bi-check-circle-fill"></i>
+      {{ successMessage }}
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">
+      <i class="bi bi-exclamation-circle-fill"></i>
+      {{ errorMessage }}
+    </div>
+  }
+
+  <p>
+    Already have an account?
+    <a routerLink="/login">Login</a>
+  </p>
+</div>

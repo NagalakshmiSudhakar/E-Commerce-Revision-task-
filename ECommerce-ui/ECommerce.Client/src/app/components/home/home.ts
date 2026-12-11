@@ -1,29 +1,15 @@
 
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { HeaderComponent } from '../header/header';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Header } from '../header/header';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [HeaderComponent],
+  imports: [RouterLink, Header],
   templateUrl: './home.html',
-  styleUrl: './home.css'
+  styleUrl: './home.css',
 })
-export class HomeComponent implements OnInit, OnDestroy {
+export class HomeComponent {
   title = 'Welcome to E-Commerce';
-  productName = 'Laptop';
-  price = 50000;
-  notification = '';
-
-  changeProduct() {
-    this.productName = 'Smartphone';
-    this.price = 25000;
-  }
-  ngOnInit(): void {
-  console.log('Home component initialized');
-}
-
-ngOnDestroy(): void {
-  console.log('Home component destroyed');
-}
 }

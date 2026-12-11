@@ -22,6 +22,11 @@ export class ProductComponent implements OnInit {
   private productService = inject(ProductService);
   private categoryService = inject(CategoryService);
 
+  // Check logged-in user's role
+  get isAdmin(): boolean {
+    return localStorage.getItem('role') === 'Admin';
+  }
+
   products = signal<Product[]>([]);
   categories = signal<Category[]>([]);
 
@@ -71,11 +76,15 @@ export class ProductComponent implements OnInit {
   }
 
   openAddForm(): void {
+    if (!this.isAdmin) return;
+
     this.resetForm();
     this.showForm.set(true);
   }
 
   editProduct(product: Product): void {
+    if (!this.isAdmin) return;
+
     this.productForm = {
       productName: product.productName,
       description: product.description,
@@ -90,6 +99,8 @@ export class ProductComponent implements OnInit {
   }
 
   saveProduct(): void {
+    if (!this.isAdmin) return;
+
     const productName = this.productForm.productName.trim();
 
     if (!productName) {
@@ -149,6 +160,8 @@ export class ProductComponent implements OnInit {
   }
 
   deleteProduct(id: number): void {
+    if (!this.isAdmin) return;
+
     if (!confirm('Are you sure you want to delete this product?')) {
       return;
     }

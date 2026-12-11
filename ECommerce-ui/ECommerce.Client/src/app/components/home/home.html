@@ -1,6 +1,158 @@
-<app-header
-  [message]="title"
-  (notify)="notification = $event">
-</app-header>
 
-<p>{{ notification }}</p>
+<app-header [message]="title"></app-header>
+
+<main class="home-page">
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="tagline">NEW SEASON COLLECTION</span>
+      <h1>Discover Your<br>Style. Shop Your<br>Favorites.</h1>
+      <p>
+        Explore our latest collection of fashion, lifestyle
+        and everyday essentials at amazing prices.
+      </p>
+      <a routerLink="/products" class="shop-btn">
+        Shop Now <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="hero-decoration">
+      <div class="hero-circle">
+        <span>YOUR STYLE<br>YOUR CHOICE</span>
+      </div>
+      <i class="bi bi-stars hero-star"></i>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits">
+    <div class="benefit">
+      <i class="bi bi-truck"></i>
+      <div>
+        <h4>Free Shipping</h4>
+        <p>On selected orders</p>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <i class="bi bi-shield-check"></i>
+      <div>
+        <h4>Secure Payment</h4>
+        <p>Safe transactions</p>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <i class="bi bi-arrow-repeat"></i>
+      <div>
+        <h4>Easy Returns</h4>
+        <p>Hassle-free returns</p>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <i class="bi bi-headset"></i>
+      <div>
+        <h4>24/7 Support</h4>
+        <p>We're here to help</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <span class="section-label">EXPLORE</span>
+        <h2>Shop by Category</h2>
+        <p>Find exactly what you're looking for.</p>
+      </div>
+      <a routerLink="/categories" class="view-link">
+        View All <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="category-grid">
+      <a routerLink="/categories" class="category-card fashion">
+        <i class="bi bi-handbag"></i>
+        <h3>Fashion</h3>
+        <p>Explore collection <i class="bi bi-arrow-right"></i></p>
+      </a>
+
+      <a routerLink="/categories" class="category-card electronics">
+        <i class="bi bi-headphones"></i>
+        <h3>Electronics</h3>
+        <p>Explore collection <i class="bi bi-arrow-right"></i></p>
+      </a>
+
+      <a routerLink="/categories" class="category-card beauty">
+        <i class="bi bi-stars"></i>
+        <h3>Beauty</h3>
+        <p>Explore collection <i class="bi bi-arrow-right"></i></p>
+      </a>
+
+      <a routerLink="/categories" class="category-card home-living">
+        <i class="bi bi-house"></i>
+        <h3>Home & Living</h3>
+        <p>Explore collection <i class="bi bi-arrow-right"></i></p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section featured-section">
+    <div class="section-heading">
+      <div>
+        <span class="section-label">HANDPICKED FOR YOU</span>
+        <h2>Featured Products</h2>
+        <p>Discover products worth adding to your cart.</p>
+      </div>
+      <a routerLink="/products" class="view-link">
+        View All <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="featured-placeholder">
+      <i class="bi bi-bag-heart"></i>
+      <h3>Something exciting is waiting!</h3>
+      <p>Explore our complete product collection.</p>
+      <a routerLink="/products" class="shop-btn">
+        Explore Products <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Offer Banner -->
+  <section class="offer-banner">
+    <div>
+      <span>DON'T MISS OUT</span>
+      <h2>Find Your Next<br>Favorite Thing.</h2>
+      <p>Great products. Great choices. One place.</p>
+      <a routerLink="/products" class="offer-btn">
+        Start Shopping <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="offer-decoration">
+      <i class="bi bi-bag-heart"></i>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <h3>E-Commerce</h3>
+  <p>Your everyday shopping destination.</p>
+
+  <div class="footer-social">
+    <i class="bi bi-instagram"></i>
+    <i class="bi bi-facebook"></i>
+    <i class="bi bi-twitter-x"></i>
+  </div>
+
+  <p class="copyright">
+    © 2026 E-Commerce. All rights reserved.
+  </p>
+</footer>

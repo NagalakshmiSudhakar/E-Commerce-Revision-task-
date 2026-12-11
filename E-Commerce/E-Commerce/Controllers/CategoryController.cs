@@ -1,6 +1,8 @@
+
 using ECommerce.API.DTOs.Category;
 using ECommerce.API.Services.Category;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ECommerce.API.Controllers;
 
@@ -15,7 +17,7 @@ public class CategoryController : ControllerBase
         _service = service;
     }
 
-    // GET: api/Category
+    // Public: View all categories
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -23,7 +25,7 @@ public class CategoryController : ControllerBase
         return Ok(categories);
     }
 
-    // GET: api/Category/1
+    // Public: View category details
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
@@ -38,7 +40,8 @@ public class CategoryController : ControllerBase
         return Ok(category);
     }
 
-    // POST: api/Category
+    // Admin only: Create category
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<IActionResult> Create(CategoryCreateDto dto)
     {
@@ -57,7 +60,8 @@ public class CategoryController : ControllerBase
         }
     }
 
-    // PUT: api/Category/1
+    // Admin only: Update category
+    [Authorize(Roles = "Admin")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, CategoryUpdateDto dto)
     {
@@ -79,7 +83,8 @@ public class CategoryController : ControllerBase
         }
     }
 
-    // DELETE: api/Category/1
+    // Admin only: Delete category
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

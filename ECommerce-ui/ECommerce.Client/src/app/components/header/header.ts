@@ -1,19 +1,13 @@
 
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-header',
   standalone: true,
   imports: [],
   templateUrl: './header.html',
-  styleUrl: './header.css'
+  styleUrl: './header.css',
 })
-export class HeaderComponent {
-  @Input() message = '';
-
-  @Output() notify = new EventEmitter<string>();
-
-  sendMessage() {
-    this.notify.emit('Message received from Header!');
-  }
+export class Header {
+  @Input() message = 'Welcome to E-Commerce';
 }

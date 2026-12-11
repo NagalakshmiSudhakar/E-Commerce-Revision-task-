@@ -15,37 +15,51 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Controllers and OpenAPI
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+// Database Configuration
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// Category Services
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
+
+// Product Services
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IProductService, ProductService>();
+
 // Authentication Services
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
-// Configure CORS for Angular
+
+// CORS Configuration
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AngularClient", policy =>
     {
-        policy.WithOrigins("http://localhost:4200")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
+        policy.WithOrigins(
+                "http://localhost:4200",
+                "https://localhost:4200"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod();
     });
 });
 
+// JWT Authentication Configuration
 builder.Services.AddAuthentication(options =>
 {
-    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultAuthenticateScheme =
+        JwtBearerDefaults.AuthenticationScheme;
+
+    options.DefaultChallengeScheme =
+        JwtBearerDefaults.AuthenticationScheme;
 })
 .AddJwtBearer(options =>
 {
@@ -62,19 +76,22 @@ builder.Services.AddAuthentication(options =>
         ValidAudience = jwtSettings["Audience"],
 
         IssuerSigningKey = new SymmetricSecurityKey(
-            Encoding.UTF8.GetBytes(jwtSettings["Key"]!)),
+            Encoding.UTF8.GetBytes(jwtSettings["Key"]!)
+        ),
 
         ClockSkew = TimeSpan.Zero
     };
 });
 
 var app = builder.Build();
-// Seed default Admin account
+
+// Seed Default Admin Account
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
 
-    var context = services.GetRequiredService<ApplicationDbContext>();
+    var context =
+        services.GetRequiredService<ApplicationDbContext>();
 
     var passwordHasher =
         services.GetRequiredService<IPasswordHasher<User>>();
@@ -82,14 +99,17 @@ using (var scope = app.Services.CreateScope())
     await AdminSeeder.SeedAsync(
         context,
         app.Configuration,
-        passwordHasher);
+        passwordHasher
+    );
 }
 
+// Development Configuration
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
+// Middleware Pipeline
 app.UseHttpsRedirection();
 
 app.UseCors("AngularClient");
