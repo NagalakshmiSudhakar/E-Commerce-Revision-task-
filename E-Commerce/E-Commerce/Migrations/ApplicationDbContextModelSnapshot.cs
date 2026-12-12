@@ -120,9 +120,13 @@ namespace E_Commerce.Migrations
                     b.HasKey("UserId");
 
                     b.HasIndex("Email")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("IX_Users_Email");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", t =>
+                        {
+                            t.HasCheckConstraint("CK_Users_Role", "[Role] IN ('Customer', 'Admin')");
+                        });
                 });
 
             modelBuilder.Entity("ECommerce.API.Models.Product", b =>

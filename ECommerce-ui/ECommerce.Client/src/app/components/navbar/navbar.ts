@@ -18,11 +18,15 @@ export class Navbar {
   ) {}
 
   get isLoggedIn(): boolean {
-    return !!localStorage.getItem('token');
+    return this.authService.isAuthenticated();
   }
 
   get isAdmin(): boolean {
-    return localStorage.getItem('role') === 'Admin';
+    return this.authService.hasRole('Admin');
+  }
+
+  get isCustomer(): boolean {
+    return this.authService.hasRole('Customer');
   }
 
   logout() {

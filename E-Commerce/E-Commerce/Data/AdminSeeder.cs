@@ -17,25 +17,42 @@ public static class AdminSeeder
         var password = configuration["Admin:Password"];
         var name = configuration["Admin:Name"];
 
+        var hasAdminConfiguration =
+            !string.IsNullOrWhiteSpace(email) ||
+            !string.IsNullOrWhiteSpace(password) ||
+            !string.IsNullOrWhiteSpace(name);
+
+        if (!hasAdminConfiguration)
+            return;
+
         if (string.IsNullOrWhiteSpace(email) ||
             string.IsNullOrWhiteSpace(password) ||
+            password.Length < 12 ||
             string.IsNullOrWhiteSpace(name))
         {
             throw new InvalidOperationException(
-                "Admin configuration is missing.");
+                "Configure Admin:Email, Admin:Name, and an Admin:Password of at least 12 characters.");
         }
 
         var existingAdmin = await context.Users
-            .AnyAsync(u => u.Email == email);
+            .FirstOrDefaultAsync(u => u.Email == email);
 
-        if (existingAdmin)
+        if (existingAdmin is not null)
+        {
+            if (existingAdmin.Role != UserRoles.Admin)
+            {
+                throw new InvalidOperationException(
+                    "The configured admin email belongs to a non-admin user.");
+            }
+
             return;
+        }
 
         var admin = new User
         {
-            Name = name,
+            Name = name.Trim(),
             Email = email,
-            Role = "Admin",
+            Role = UserRoles.Admin,
             IsActive = true
         };
 

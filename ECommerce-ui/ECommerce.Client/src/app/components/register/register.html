@@ -13,6 +13,7 @@
         [(ngModel)]="name"
         placeholder="Enter your name"
         required
+        maxlength="100"
       />
     </div>
 
@@ -26,6 +27,7 @@
         placeholder="Enter your email"
         required
         email
+        maxlength="256"
       />
     </div>
 
@@ -38,7 +40,8 @@
         [(ngModel)]="password"
         placeholder="Enter your password"
         required
-        minlength="6"
+        minlength="8"
+        maxlength="128"
       />
     </div>
 

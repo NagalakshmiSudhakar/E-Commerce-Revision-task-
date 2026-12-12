@@ -5,7 +5,8 @@ namespace ECommerce.API.DTOs.Auth;
 public class RegisterRequestDto
 {
     [Required]
-    [StringLength(100)]
+    [StringLength(100, MinimumLength = 1)]
+    [RegularExpression(@"[\s\S]*\S[\s\S]*")]
     public string Name { get; set; } = string.Empty;
 
     [Required]
@@ -14,6 +15,6 @@ public class RegisterRequestDto
     public string Email { get; set; } = string.Empty;
 
     [Required]
-    [MinLength(8)]
+    [StringLength(128, MinimumLength = 8)]
     public string Password { get; set; } = string.Empty;
 }

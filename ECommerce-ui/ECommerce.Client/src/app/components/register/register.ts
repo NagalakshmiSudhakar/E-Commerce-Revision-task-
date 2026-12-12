@@ -1,5 +1,5 @@
 
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../services/auth';
@@ -19,39 +19,25 @@ export class Register {
   errorMessage = '';
   successMessage = '';
 
-  constructor(
-    private authService: Auth,
-    private cdr: ChangeDetectorRef
-  ) {}
+  constructor(private authService: Auth) {}
 
-  register() {
+  register(): void {
     this.errorMessage = '';
     this.successMessage = '';
 
     this.authService.register({
-      name: this.name,
-      email: this.email,
+      name: this.name.trim(),
+      email: this.email.trim(),
       password: this.password
     }).subscribe({
-      next: (response) => {
-        console.log('Registration response:', response);
-
-        this.successMessage =
-          'Registration successful! You can now log in.';
-
+      next: () => {
+        this.successMessage = 'Registration successful! You can now log in.';
         this.name = '';
         this.email = '';
         this.password = '';
-
-        this.cdr.detectChanges();
       },
-      error: (error) => {
-        console.error('Registration error:', error);
-
-        this.errorMessage =
-          error.error?.message || 'Registration failed';
-
-        this.cdr.detectChanges();
+      error: error => {
+        this.errorMessage = error.error?.message || 'Registration failed';
       }
     });
   }

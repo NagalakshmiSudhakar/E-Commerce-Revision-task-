@@ -34,12 +34,11 @@ public class AuthService : IAuthService
         {
             Name = dto.Name.Trim(),
             Email = email,
-            Role = "Customer",
+            Role = UserRoles.Customer,
             IsActive = true
         };
 
         user.PasswordHash = _passwordHasher.HashPassword(user, dto.Password);
-
         await _userRepository.CreateAsync(user);
 
         return new AuthResponseDto
@@ -68,6 +67,12 @@ public class AuthService : IAuthService
 
         if (result == PasswordVerificationResult.Failed)
             throw new UnauthorizedAccessException("Invalid email or password.");
+
+        if (result == PasswordVerificationResult.SuccessRehashNeeded)
+        {
+            user.PasswordHash = _passwordHasher.HashPassword(user, dto.Password);
+            await _userRepository.UpdateAsync(user);
+        }
 
         return new AuthResponseDto
         {

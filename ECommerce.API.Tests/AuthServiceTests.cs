@@ -32,8 +32,8 @@ public class AuthServiceTests
     {
         var dto = new RegisterRequestDto
         {
-            Name = "Test Customer",
-            Email = "customer@test.com",
+            Name = " Test Customer ",
+            Email = " CUSTOMER@Test.COM ",
             Password = "Customer@123"
         };
 
@@ -61,6 +61,8 @@ public class AuthServiceTests
         var result = await _service.RegisterAsync(dto);
 
         Assert.Equal(1, result.UserId);
+        Assert.Equal("Test Customer", result.Name);
+        Assert.Equal("customer@test.com", result.Email);
         Assert.Equal("Customer", result.Role);
         Assert.Equal("jwt-token", result.Token);
 
@@ -124,7 +126,7 @@ public class AuthServiceTests
 
         var dto = new LoginRequestDto
         {
-            Email = "customer@test.com",
+            Email = " CUSTOMER@Test.COM ",
             Password = "Customer@123"
         };
 
@@ -185,5 +187,58 @@ public class AuthServiceTests
                 It.IsAny<string>(),
                 It.IsAny<string>()),
             Times.Never);
+    }
+
+    [Fact]
+    public async Task LoginAsync_RehashesPassword_WhenHasherRequestsUpgrade()
+    {
+        var user = new UserModel
+        {
+            UserId = 2,
+            Email = "customer@test.com",
+            PasswordHash = "old-hash",
+            Role = "Customer",
+            IsActive = true
+        };
+        _repositoryMock
+            .Setup(r => r.GetByEmailAsync("customer@test.com"))
+            .ReturnsAsync(user);
+        _passwordHasherMock
+            .Setup(p => p.VerifyHashedPassword(user, "old-hash", "Customer@123"))
+            .Returns(PasswordVerificationResult.SuccessRehashNeeded);
+        _passwordHasherMock
+            .Setup(p => p.HashPassword(user, "Customer@123"))
+            .Returns("upgraded-hash");
+        _jwtTokenServiceMock
+            .Setup(j => j.GenerateToken(user))
+            .Returns("jwt-token");
+
+        await _service.LoginAsync(new LoginRequestDto
+        {
+            Email = "customer@test.com",
+            Password = "Customer@123"
+        });
+
+        Assert.Equal("upgraded-hash", user.PasswordHash);
+        _repositoryMock.Verify(r => r.UpdateAsync(user), Times.Once);
+    }
+
+    [Fact]
+    public async Task LoginAsync_RejectsInactiveAccount()
+    {
+        _repositoryMock
+            .Setup(r => r.GetByEmailAsync("customer@test.com"))
+            .ReturnsAsync(new UserModel
+            {
+                Email = "customer@test.com",
+                PasswordHash = "stored-hash",
+                IsActive = false
+            });
+
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => _service.LoginAsync(
+            new LoginRequestDto { Email = "customer@test.com", Password = "Customer@123" }));
+
+        _passwordHasherMock.Verify(p => p.VerifyHashedPassword(
+            It.IsAny<UserModel>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
     }
 }

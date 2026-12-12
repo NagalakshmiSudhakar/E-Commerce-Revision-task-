@@ -1,4 +1,5 @@
 using ECommerce.API.Data;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using UserModel = ECommerce.API.Models.User;
 
@@ -23,8 +24,22 @@ public class UserRepository : IUserRepository
     public async Task<UserModel> CreateAsync(UserModel user)
     {
         await _context.Users.AddAsync(user);
-        await _context.SaveChangesAsync();
 
-        return user;
+        try
+        {
+            await _context.SaveChangesAsync();
+            return user;
+        }
+        catch (DbUpdateException exception)
+            when (exception.InnerException is SqlException { Number: 2601 or 2627 })
+        {
+            throw new InvalidOperationException("Email is already registered.", exception);
+        }
+    }
+
+    public async Task UpdateAsync(UserModel user)
+    {
+        _context.Users.Update(user);
+        await _context.SaveChangesAsync();
     }
 }

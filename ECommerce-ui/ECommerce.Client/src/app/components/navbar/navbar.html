@@ -8,11 +8,13 @@
     <a routerLink="/products">Products</a>
 
     @if (isLoggedIn) {
-      @if (isAdmin) {
-        <a routerLink="/admin/dashboard">Dashboard</a>
-      }
+    @if (isAdmin) {
+      <a routerLink="/admin/dashboard">Admin portal</a>
+    } @else if (isCustomer) {
+      <a routerLink="/customer/dashboard">My account</a>
+    }
 
-      <button (click)="logout()">Logout</button>
+    <button (click)="logout()">Logout</button>
     } @else {
       <a routerLink="/login">Login</a>
       <a routerLink="/register">Register</a>

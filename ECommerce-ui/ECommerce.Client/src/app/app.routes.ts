@@ -34,11 +34,32 @@ export const routes: Routes = [
       import('./components/register/register').then(m => m.Register)
   },
   {
-    path: 'admin/dashboard',
+    path: 'admin',
     canActivate: [authGuard],
-    loadComponent: () =>
-      import('./components/admin-dashboard/admin-dashboard')
-        .then(m => m.AdminDashboardComponent)
+    data: { roles: ['Admin'] },
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./components/admin-dashboard/admin-dashboard')
+            .then(m => m.AdminDashboardComponent)
+      }
+    ]
+  },
+  {
+    path: 'customer',
+    canActivate: [authGuard],
+    data: { roles: ['Customer'] },
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./components/customer-dashboard/customer-dashboard')
+            .then(m => m.CustomerDashboardComponent)
+      }
+    ]
   },
   {
     path: '**',

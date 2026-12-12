@@ -67,7 +67,6 @@ public class ApplicationDbContext : DbContext
                     "[Price] > 0"));
         });
 
-        // User Configuration
         modelBuilder.Entity<User>(entity =>
         {
             entity.HasKey(u => u.UserId);
@@ -81,7 +80,8 @@ public class ApplicationDbContext : DbContext
                 .HasMaxLength(256);
 
             entity.HasIndex(u => u.Email)
-                .IsUnique();
+                .IsUnique()
+                .HasDatabaseName("IX_Users_Email");
 
             entity.Property(u => u.PasswordHash)
                 .IsRequired()
@@ -93,6 +93,10 @@ public class ApplicationDbContext : DbContext
 
             entity.Property(u => u.IsActive)
                 .IsRequired();
+
+            entity.ToTable(table => table.HasCheckConstraint(
+                "CK_Users_Role",
+                "[Role] IN ('Customer', 'Admin')"));
         });
 
         // One-to-Many Relationship

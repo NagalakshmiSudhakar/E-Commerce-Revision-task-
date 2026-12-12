@@ -22,28 +22,20 @@ export class LoginComponent {
     private router: Router
   ) {}
 
-  login() {
+  login(): void {
     this.errorMessage = '';
-
     this.authService.login({
-      email: this.email,
+      email: this.email.trim(),
       password: this.password
     }).subscribe({
-      next: (response) => {
-        localStorage.setItem('token', response.token);
-        localStorage.setItem('role', response.role);
-
-        console.log('Login successful', response);
-
-        if (response.role === 'Admin') {
-          this.router.navigate(['/admin/dashboard']);
-        } else {
-          this.router.navigate(['/home']);
-        }
+      next: response => {
+        const destination = response.role === 'Admin'
+          ? '/admin/dashboard'
+          : '/customer/dashboard';
+        void this.router.navigate([destination]);
       },
-      error: (error) => {
-        this.errorMessage =
-          error.error?.message || 'Invalid email or password';
+      error: error => {
+        this.errorMessage = error.error?.message || 'Invalid email or password';
       }
     });
   }

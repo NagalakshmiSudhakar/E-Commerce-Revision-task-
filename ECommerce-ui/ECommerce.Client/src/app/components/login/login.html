@@ -2,7 +2,7 @@
 <div class="login-container">
   <h2>Login</h2>
 
-  <form (ngSubmit)="login()">
+  <form (ngSubmit)="login()" #loginForm="ngForm">
     <div class="form-group">
       <label for="email">Email</label>
       <input
@@ -24,10 +24,11 @@
         [(ngModel)]="password"
         placeholder="Enter your password"
         required
+        maxlength="128"
       />
     </div>
 
-    <button type="submit">Login</button>
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
   </form>
 
   <p class="error-message" *ngIf="errorMessage">
